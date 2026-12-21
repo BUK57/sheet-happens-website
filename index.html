@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sheet Happens: Cozy Pixel Bedtime Survival</title>
+    <meta
+      name="description"
+      content="A cozy pixel-art bedtime survival game. Keep the covers, hush your partner, wrangle the pets, and survive till morning!"
+    />
+    <meta property="og:title" content="Sheet Happens" />
+    <meta property="og:description" content="Keep the covers, hush your partner, wrangle the pets, and survive till morning!" />
+    <meta property="og:image" content="https://play-sheethappens.com/banner.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#120d16" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%232c1a12'/%3E%3Crect x='2' y='2' width='12' height='12' fill='%234ca6a8'/%3E%3Crect x='2' y='2' width='12' height='3' fill='%23dff2ef'/%3E%3C/svg%3E"
+    />
+    <style>
+      body {
+        margin: 0;
+        padding: 24px 18px 48px;
+        background: #120d16;
+        color: #f7ebd2;
+        font: 16px/1.6 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      main { max-width: 680px; margin: 0 auto; }
+      h1 { margin: 0 0 1.2rem; }
+      h1 img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+      h2 { color: #f9df86; font-size: 1.15rem; margin: 0 0 0.4rem; }
+      a { color: #8ee4ff; }
+      section { margin-top: 1.4rem; padding: 16px 18px; background: #2c1a12; border: 3px solid #a06a25; }
+      section p { margin: 0.4rem 0; }
+      ul { margin: 0.6rem 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+      li { padding: 8px 14px; background: #120d16; border: 2px solid #6b4226; }
+      .code { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+      .code strong { font: 700 1.6rem/1.2 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.12em; color: #f9df86; }
+      button {
+        min-height: 44px;
+        padding: 0 18px;
+        background: #f9df86;
+        color: #2c1a12;
+        border: 0;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      footer { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 8px 20px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1><img src="/banner.png" width="1024" height="500" alt="Sheet Happens. Survive the night, keep the covers!" /></h1>
+
+      <!-- Friend links from the game: /?friend=CODE -->
+      <section id="friend" hidden>
+        <h2>A friend invited you</h2>
+        <p>Add their code to compare scores:</p>
+        <p class="code"><strong id="code"></strong><button type="button" id="copy">Copy code</button></p>
+        <p>
+          In the Android app, tap <strong>☁️ SIGN IN</strong> on the title screen. Once you're signed in, open
+          <strong>FRIENDS</strong> and enter the code under <strong>GOT A CODE?</strong>
+        </p>
+      </section>
+
+      <p>
+        It's 11 PM and you just want to sleep. Your partner wants the duvet, the cat wants your face and the dog
+        wants breakfast. Hold on to your covers until the alarm rings, one cozy pixel-art night at a time.
+      </p>
+
+      <section>
+        <h2>Coming soon</h2>
+        <!-- When a store page is live, turn its name into a link -->
+        <ul>
+          <li>Google Play</li>
+          <li>App Store</li>
+          <li>Steam</li>
+        </ul>
+      </section>
+
+      <footer>
+        <a href="/privacy.html">Privacy policy</a>
+        <a href="/delete-account.html">Delete your account</a>
+      </footer>
+    </main>
+    <script>
+      const code = (new URLSearchParams(location.search).get('friend') || '').toUpperCase();
+      if (/^[A-HJ-NP-Z2-9]{8}$/.test(code)) {
+        document.getElementById('code').textContent = code;
+        document.getElementById('friend').hidden = false;
+        const button = document.getElementById('copy');
+        button.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(code);
+            button.textContent = 'Copied';
+          } catch {
+            getSelection().selectAllChildren(document.getElementById('code'));
+          }
+        });
+      }
+    </script>
+  </body>
+</html>
