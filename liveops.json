@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "features": {
+    "liveEvents": false,
+    "bedsideNotes": false,
+    "doubleZzzWeekends": false,
+    "seasonalShop": false,
+    "redEyeHome": false,
+    "gymAlarm": false,
+    "v011Badges": false
+  },
+  "off": []
+}
